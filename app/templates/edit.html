@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Редактирование сотрудника (ID: {{ employee.id }})</h1>
+
+    <form action="/edit/{{ employee.id }}" method="post" enctype="multipart/form-data" class="max-w-lg mx-auto space-y-4">
+        
+        <div>
+            <label class="block text-gray-700 font-medium">Фамилия: <span class="text-red-500">*</span></label>
+            <input type="text" name="last_name" value="{{ employee.last_name }}" required class="w-full border border-gray-300 rounded p-2">
+        </div>
+        
+        <div>
+            <label class="block text-gray-700 font-medium">Имя: <span class="text-red-500">*</span></label>
+            <input type="text" name="first_name" value="{{ employee.first_name }}" required class="w-full border border-gray-300 rounded p-2">
+        </div>
+        
+        <div>
+            <label class="block text-gray-700 font-medium">Отчество:</label>
+            <input type="text" name="patronymic" value="{{ employee.patronymic or '' }}" class="w-full border border-gray-300 rounded p-2">
+        </div>
+        
+        <div>
+            <label class="block text-gray-700 font-medium">Телефон: <span class="text-red-500">*</span></label>
+            <input type="text" name="phone" value="{{ employee.phone }}" placeholder="+7..." required class="w-full border border-gray-300 rounded p-2">
+        </div>
+        
+        <div>
+            <label class="block text-gray-700 font-medium">Дата рождения: <span class="text-red-500">*</span></label>
+            <input type="date" name="birth_date" value="{{ birth_date }}" required class="w-full border border-gray-300 rounded p-2">
+        </div>
+
+        <div>
+            <label class="block text-gray-700 font-medium">Пол: <span class="text-red-500">*</span></label>
+            <select name="gender" required class="w-full border border-gray-300 rounded p-2">
+                <option value="">Выберите пол</option>
+                <option value="Муж." {% if employee.gender.value == 'Муж.' %}selected{% endif %}>Муж.</option>
+                <option value="Жен." {% if employee.gender.value == 'Жен.' %}selected{% endif %}>Жен.</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-gray-700 font-medium">Фото:</label>
+            <input type="file" name="photo" accept="image/*" class="w-full border border-gray-300 rounded p-2 bg-white">
+            
+            {% if employee.photo_path %}
+                <div class="mt-2 text-sm">
+                    <p class="text-gray-600">Текущее фото:</p>
+                    <img src="/{{ employee.photo_path }}" alt="Текущее фото" class="w-20 h-20 object-cover rounded mt-1 border">
+                </div>
+                <p class="text-xs text-gray-500 mt-1">Оставьте поле пустым, чтобы не менять фото, или загрузите новое (макс. 200 кБ)</p>
+            {% else %}
+                <p class="text-sm text-gray-500 mt-1">Макс. размер фото 200 кБ</p>
+            {% endif %}
+        </div>
+
+        <div class="flex gap-4 pt-4">
+            <button type="submit" class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-6 rounded">Сохранить</button>
+            <button type="button" onclick="window.location.href='/'" class="bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 py-2 px-6 rounded">Отмена</button>
+        </div>
+        <p class="text-xs text-gray-500 mt-2"><span class="text-red-500">*</span> обязательные поля</p>
+    </form>
+</div>
+{% endblock %}

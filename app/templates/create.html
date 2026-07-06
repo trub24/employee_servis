@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Создание сотрудника</h1>
+
+    <form action="/add" method="post" enctype="multipart/form-data" class="max-w-lg mx-auto space-y-4">
+        
+        <div>
+            <label class="block text-gray-700 font-medium">Фамилия: <span class="text-red-500">*</span></label>
+            <input type="text" name="last_name" required class="w-full border border-gray-300 rounded p-2">
+        </div>
+        
+        <div>
+            <label class="block text-gray-700 font-medium">Имя: <span class="text-red-500">*</span></label>
+            <input type="text" name="first_name" required class="w-full border border-gray-300 rounded p-2">
+        </div>
+        
+        <div>
+            <label class="block text-gray-700 font-medium">Отчество:</label>
+            <input type="text" name="patronymic" class="w-full border border-gray-300 rounded p-2">
+        </div>
+        
+        <div>
+            <label class="block text-gray-700 font-medium">Телефон: <span class="text-red-500">*</span></label>
+            <input type="text" name="phone" placeholder="+7..." required class="w-full border border-gray-300 rounded p-2">
+        </div>
+        
+        <div>
+            <label class="block text-gray-700 font-medium">Дата рождения: <span class="text-red-500">*</span></label>
+            <input type="date" name="birth_date" required class="w-full border border-gray-300 rounded p-2">
+        </div>
+
+        <div>
+            <label class="block text-gray-700 font-medium">Пол: <span class="text-red-500">*</span></label>
+            <select name="gender" required class="w-full border border-gray-300 rounded p-2">
+                <option value="">Выберите пол</option>
+                <option value="Муж.">Муж.</option>
+                <option value="Жен.">Жен.</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-gray-700 font-medium">Фото:</label>
+            <input type="file" name="photo" accept="image/*" class="w-full border border-gray-300 rounded p-2 bg-white">
+            <p class="text-sm text-gray-500 mt-1">Макс. размер фото 200 кБ</p>
+        </div>
+
+        <div class="flex gap-4 pt-4">
+            <button type="submit" class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-6 rounded">Сохранить</button>
+            <button type="button" onclick="window.location.href='/'" class="bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 py-2 px-6 rounded">Отмена</button>
+        </div>
+        <p class="text-xs text-gray-500 mt-2"><span class="text-red-500">*</span> обязательные поля</p>
+    </form>
+</div>
+{% endblock %}
